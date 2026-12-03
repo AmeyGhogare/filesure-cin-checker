@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FileSure — CIN &amp; LLPIN Checker</title>
+  <meta
+    name="description"
+    content="Instant bulk validator and decoder for Indian Corporate Identity Numbers (CIN) and LLP Identification Numbers (LLPIN). Built for CAs, lawyers, and compliance teams."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="brand" aria-label="FileSure CIN Checker Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <rect x="3" y="2.5" width="18" height="19" rx="4" stroke="currentColor" stroke-width="2" />
+            <path d="M7.5 8.5H16.5M7.5 12.5H14M7.5 16.5H11.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            <circle cx="16.5" cy="16.5" r="2.25" fill="#10B981" />
+          </svg>
+        </span>
+        <span class="brand-name">FileSure</span>
+        <span class="brand-badge">CIN &amp; LLPIN Checker</span>
+      </a>
+
+      <div class="header-actions">
+        <button type="button" id="openGuideBtn" class="btn btn-ghost btn-sm">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8" />
+            <path d="M12 11V16M12 8H12.01" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+          Format Guide
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section class="intro" aria-labelledby="pageTitle">
+      <h1 id="pageTitle">Decode Indian CINs &amp; LLPINs in bulk</h1>
+      <p class="intro-sub">
+        Paste 21-character Corporate Identity Numbers or LLPINs (one per line) to verify structure, entity type, listing status, state, incorporation year, and exact errors.
+      </p>
+    </section>
+
+    <section class="input-card" aria-label="CIN and LLPIN input">
+      <div class="input-header">
+        <label for="cinInput" class="input-label">
+          Identifiers <span class="label-hint">One per line &middot; supports up to thousands of rows</span>
+        </label>
+        <div id="inputMeta" class="input-meta" aria-live="polite">0 lines</div>
+      </div>
+
+      <div id="dropZone" class="textarea-wrap">
+        <textarea
+          id="cinInput"
+          class="cin-textarea"
+          rows="6"
+          spellcheck="false"
+          autocomplete="off"
+          autocapitalize="characters"
+          placeholder="Paste CINs or LLPINs here, one per line:&#10;L17110MH1973PLC019786&#10;U72900DL2015PTC284123&#10;AAA-1234"
+        ></textarea>
+        <div class="drop-overlay" aria-hidden="true">Drop .txt or .csv file to load lines</div>
+      </div>
+
+      <div class="input-toolbar">
+        <div class="toolbar-group" aria-label="Sample presets">
+          <span class="toolbar-label">Try:</span>
+          <button type="button" id="loadSampleBtn" class="chip-btn">Mixed Sample</button>
+          <button type="button" id="loadTrickyBtn" class="chip-btn">Tricky Cases</button>
+          <button type="button" id="load500Btn" class="chip-btn">500 Lines</button>
+        </div>
+
+        <div class="toolbar-group toolbar-actions">
+          <label for="fileUpload" class="btn btn-secondary btn-sm file-btn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 16V4M12 4L7.5 8.5M12 4L16.5 8.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M4 16V18.5C4 19.6 4.9 20.5 6 20.5H18C19.1 20.5 20 19.6 20 18.5V16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+            </svg>
+            Upload File
+          </label>
+          <input id="fileUpload" type="file" accept=".txt,.csv,text/plain,text/csv" class="sr-only" />
+
+          <button type="button" id="pasteBtn" class="btn btn-secondary btn-sm">Paste</button>
+          <button type="button" id="clearBtn" class="btn btn-ghost btn-sm" disabled>Clear</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Empty State -->
+    <section id="emptyState" class="empty-state" aria-label="CIN and LLPIN anatomy overview">
+      <div class="empty-head">
+        <h2>Ready to inspect</h2>
+        <p>Paste any list above—results appear automatically. Here is how each identifier is decoded:</p>
+      </div>
+
+      <div class="anatomy-grid">
+        <article class="anatomy-card">
+          <div class="anatomy-card-top">
+            <span class="entity-pill entity-company">21-Char CIN &middot; Company</span>
+            <button type="button" class="text-link load-one-btn" data-value="L17110MH1973PLC019786">Try this CIN &rarr;</button>
+          </div>
+          <div class="anatomy-code" aria-label="Example CIN breakdown">
+            <span class="seg seg-listing" title="Listing status">L</span><span class="seg seg-nic" title="NIC industry code">17110</span><span class="seg seg-state" title="State code">MH</span><span class="seg seg-year" title="Year of incorporation">1973</span><span class="seg seg-type" title="Company type">PLC</span><span class="seg seg-serial" title="RoC serial number">019786</span>
+          </div>
+          <dl class="anatomy-legend">
+            <div><dt><span class="dot dot-listing"></span>L / U</dt><dd>Listed or Unlisted</dd></div>
+            <div><dt><span class="dot dot-nic"></span>17110</dt><dd>5-digit NIC industry code</dd></div>
+            <div><dt><span class="dot dot-state"></span>MH</dt><dd>State / RoC jurisdiction</dd></div>
+            <div><dt><span class="dot dot-year"></span>1973</dt><dd>Year of incorporation</dd></div>
+            <div><dt><span class="dot dot-type"></span>PLC</dt><dd>Company legal type</dd></div>
+            <div><dt><span class="dot dot-serial"></span>019786</dt><dd>6-digit RoC serial</dd></div>
+          </dl>
+        </article>
+
+        <article class="anatomy-card">
+          <div class="anatomy-card-top">
+            <span class="entity-pill entity-llp">LLPIN &middot; Limited Liability Partnership</span>
+            <button type="button" class="text-link load-one-btn" data-value="AAA-1234">Try this LLPIN &rarr;</button>
+          </div>
+          <div class="anatomy-code" aria-label="Example LLPIN breakdown">
+            <span class="seg seg-llp-prefix" title="Alphabetical series">AAA</span><span class="seg-sep">-</span><span class="seg seg-llp-serial" title="Sequential number">1234</span>
+          </div>
+          <dl class="anatomy-legend">
+            <div><dt><span class="dot dot-llp-prefix"></span>AAA</dt><dd>3-letter chronological block</dd></div>
+            <div><dt><span class="dot dot-llp-serial"></span>1234</dt><dd>4-digit sequential serial (0001–9999)</dd></div>
+          </dl>
+          <p class="anatomy-note">
+            Unlike CINs, LLPINs do not encode state or incorporation year, and LLPs cannot be publicly listed.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Active Results Section -->
+    <section id="resultsSection" class="results-section hidden" aria-label="Decoded results">
+      <div class="results-toolbar">
+        <div id="filterPills" class="filter-pills" role="tablist" aria-label="Filter results by status"></div>
+
+        <div class="results-controls">
+          <div class="search-wrap">
+            <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.8" />
+              <path d="M20 20L16.5 16.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+            </svg>
+            <input
+              id="searchFilter"
+              type="search"
+              class="search-input"
+              placeholder="Search CIN, state, year, error..."
+              aria-label="Search decoded results"
+            />
+          </div>
+
+          <button type="button" id="copyInvalidBtn" class="btn btn-secondary btn-sm hidden">Copy Invalid</button>
+          <button type="button" id="exportCsvBtn" class="btn btn-primary btn-sm">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 4V15M12 15L7.5 10.5M12 15L16.5 10.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M4 17V18.5C4 19.6 4.9 20.5 6 20.5H18C19.1 20.5 20 19.6 20 18.5V17" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            </svg>
+            Export CSV
+          </button>
+        </div>
+      </div>
+
+      <div id="batchBanner" class="batch-banner hidden" aria-live="polite"></div>
+
+      <div class="table-card">
+        <table class="results-table" id="resultsTable">
+          <thead>
+            <tr>
+              <th class="col-line">#</th>
+              <th class="col-id">Identifier</th>
+              <th class="col-status">Status</th>
+              <th class="col-entity">Entity</th>
+              <th class="col-listed">Listing</th>
+              <th class="col-state">State / RoC</th>
+              <th class="col-year">Year</th>
+              <th class="col-type">Company Type</th>
+              <th class="col-details">Details &amp; Diagnostics</th>
+            </tr>
+          </thead>
+          <tbody id="resultsBody"></tbody>
+        </table>
+
+        <div id="noFilterMatch" class="no-match hidden">
+          <p>No entries match the current filter or search query.</p>
+          <button type="button" id="resetFiltersBtn" class="btn btn-secondary btn-sm">Reset filters</button>
+        </div>
+      </div>
+
+      <div id="paginationBar" class="pagination-bar hidden">
+        <span id="paginationInfo" class="pagination-info"></span>
+        <div class="pagination-actions">
+          <button type="button" id="loadMoreBtn" class="btn btn-secondary btn-sm">Load 500 more</button>
+          <button type="button" id="showAllBtn" class="btn btn-ghost btn-sm">Show all</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>
+        Client-side MCA format &amp; structure inspection (NIC-2004, RoC codes incl. S.O. 4850(E)).
+        Structural validity confirms format rules; verify active company status on MCA Master Data.
+      </p>
+      <button type="button" id="backToTopBtn" class="text-link hidden">Back to top &uarr;</button>
+    </div>
+  </footer>
+
+  <!-- Format Reference Modal -->
+  <div id="guideModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h2 id="guideTitle">Indian CIN &amp; LLPIN Format Reference</h2>
+        <button type="button" id="closeGuideBtn" class="btn btn-ghost btn-sm" aria-label="Close format guide">Close</button>
+      </div>
+      <div class="modal-body" id="guideContent"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

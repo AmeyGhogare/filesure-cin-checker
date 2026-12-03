@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>FileSure CIN Parser — Unit Tests</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 820px; margin: 32px auto; padding: 0 16px; color: #0f172a; }
+    .summary { padding: 12px 16px; border-radius: 8px; font-weight: 700; margin-bottom: 16px; }
+    .summary.pass { background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; }
+    .summary.fail { background: #fff1f2; color: #be123c; border: 1px solid #fecdd3; }
+    ul { list-style: none; padding: 0; }
+    li { padding: 8px 12px; border-bottom: 1px solid #e2e8f0; font-size: 14px; }
+    li.pass strong { color: #047857; }
+    li.fail strong { color: #be123c; }
+    pre { background: #fff1f2; padding: 8px; border-radius: 6px; overflow-x: auto; }
+  </style>
+</head>
+<body>
+  <h1>FileSure CIN &amp; LLPIN Parser Tests</h1>
+  <div id="testSummary" class="summary">Running...</div>
+  <ul id="testList"></ul>
+  <script type="module">
+    import { renderTestResults } from './parser.test.js';
+    renderTestResults(document.getElementById('testList'));
+  </script>
+</body>
+</html>
